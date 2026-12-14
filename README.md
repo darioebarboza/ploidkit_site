@@ -30,10 +30,24 @@ Every push to `main` deploys.
 
 ## Run it
 
-In Docker, so nothing is installed on the host:
+Everything runs in Docker; the host needs nothing else.
+
+**While you edit**, Astro's dev server, which reloads the page on every saved change:
 
 ```bash
-docker run --rm -it -v "$PWD":/site -w /site -p 4321:4321 node:24 sh -c "npm ci && npm run dev -- --host"
+docker compose up dev
 ```
 
-Then open http://localhost:4321. `npm run build` writes the site to `dist/`.
+Open http://localhost:4321. `Ctrl+C` stops it.
+
+**As it will be published**, the built site served by nginx with the same addresses and headers as the host (`docker/nginx.conf` mirrors `public/_headers` and `public/_redirects`: change them together):
+
+```bash
+docker compose up --build web
+```
+
+Open http://localhost:8080.
+
+- After changing `package.json`, rebuild and drop the old dependencies: `docker compose down -v && docker compose build dev`.
+- The downloads page lists what is in `public/downloads/`, which only the release writes: locally it says no version is published yet.
+- `docker build --target build .` builds the site alone, as the host does with `npm run build`.
