@@ -1,0 +1,4 @@
+/install /guide/install/ 301
+/docs /guide/ 301
+/docs/* /guide/:splat 301
+/LICENSE /license/ 301

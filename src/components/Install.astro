@@ -1,0 +1,119 @@
+---
+import { INSTALL } from '../site';
+const tabs = [
+  { id: 'unix', label: 'macOS · Linux', command: INSTALL.unix },
+  { id: 'windows', label: 'Windows', command: INSTALL.windows },
+];
+---
+<div class="install" data-install>
+  <div class="tabs" role="tablist" aria-label="System">
+    {tabs.map((tab, i) => (
+      <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  {tabs.map((tab, i) => (
+    <div class="panel" role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} hidden={i !== 0}>
+      <code>{tab.command}</code>
+      <button type="button" class="copy" data-copy={tab.command} aria-label="Copy the command">Copy</button>
+    </div>
+  ))}
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-install]')) {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        box.querySelector<HTMLElement>('#' + t.getAttribute('aria-controls'))!.hidden = !on;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+    if (/Win/.test(navigator.platform)) select(tabs[1]);
+    for (const button of box.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 1800);
+      });
+    }
+  }
+</script>
+
+<style>
+  .install {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    text-align: left;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: var(--sunk);
+  }
+  .tabs button {
+    font: 500 0.9rem/1 var(--sans);
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+  }
+  .tabs button[aria-selected='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .panel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel code {
+    flex: 1;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .panel code::before {
+    content: '$ ';
+    color: var(--muted);
+    user-select: none;
+  }
+  .copy {
+    font: 600 0.85rem/1 var(--sans);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    flex: none;
+  }
+</style>

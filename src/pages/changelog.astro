@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Written by the release CI: the released sections of Ploidkit's CHANGELOG.md.
+const files = import.meta.glob<any>('../content/changelog.md', { eager: true });
+const changelog = Object.values(files)[0];
+const versions = changelog ? changelog.getHeadings().filter((h: { depth: number }) => h.depth === 2) : [];
+const Content = changelog?.Content;
+---
+<Base title="Changelog" description="What changed in each version of Ploidkit.">
+  <div class="prose changelog">
+    {versions.length > 0 && Content ? <Content /> : (
+      <>
+        <h1>Changelog</h1>
+        <p class="lead">The first version is not published yet.</p>
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  .changelog :global(h2) {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 1.35rem;
+  }
+</style>

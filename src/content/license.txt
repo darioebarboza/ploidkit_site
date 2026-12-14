@@ -1,0 +1,88 @@
+Ploidkit License
+
+Copyright (c) 2026 Dario Barboza. All rights reserved.
+
+This license applies to Ploidkit: the ploid program, the plugin it carries
+(its skills, agents, workflows and hooks), the files it installs in a project
+and its documentation (together, "the Software"). By installing or using the
+Software you accept this license. If you do not accept it, do not install or
+use the Software.
+
+1. What you may do
+
+   You may install the Software on computers you use and use it to develop
+   software, for personal or commercial purposes, free of charge. This license
+   is personal, non-exclusive and non-transferable.
+
+2. What you may not do
+
+   Except where this license or the law expressly allows it, you may not:
+
+   a. copy, publish, distribute, sublicense, sell, rent or lend the Software,
+      or any part of it, including the text of its skills, agents, workflows,
+      hooks and templates, whether or not you change it;
+   b. modify the Software or make works based on it, other than the files it
+      installs in your project, as section 3 allows;
+   c. reverse engineer, decompile or disassemble the ploid program, except to
+      the extent the applicable law allows it despite this restriction;
+   d. use the Software, or its text, to build or train a product or service
+      that offers a development methodology, a plugin or an agent workflow in
+      competition with it;
+   e. remove or change any notice of copyright, trademark or license in it.
+
+3. Your projects
+
+   What you build with the Software belongs to you: your code, your documents,
+   your decisions and your records. The files the Software installs or writes
+   in your project (such as the CLAUDE.md block, the templates under
+   .claude/ploid and the records made from them) may be kept, changed and
+   distributed as part of your project. The Software claims no rights over
+   your project.
+
+4. Ownership and trademarks
+
+   The Software is licensed, not sold. Its author keeps every right not
+   granted here. "Ploidkit" and "ploid" are trademarks of the author; this
+   license grants no right to use them, except to say truthfully that a
+   project was made with Ploidkit.
+
+5. Other software
+
+   The Software works with programs that have their own terms, such as
+   Claude Code, Docker and Git. Those terms, not this license, govern them,
+   and you are responsible for accepting them.
+
+6. Updates
+
+   The author may publish new versions of the Software under different terms.
+   A version you received stays under the license it came with.
+
+7. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE AND NON-INFRINGEMENT. The Software directs AI agents that write,
+   test and commit code and run commands on your computer; you are
+   responsible for reviewing what they do and for the results.
+
+8. Limitation of liability
+
+   TO THE EXTENT THE LAW ALLOWS, THE AUTHOR SHALL NOT BE LIABLE FOR ANY
+   DIRECT, INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, OR FOR ANY
+   LOSS OF DATA, PROFITS OR BUSINESS, ARISING FROM THE USE OF OR INABILITY TO
+   USE THE SOFTWARE, EVEN IF ADVISED OF THEIR POSSIBILITY.
+
+9. Termination
+
+   This license ends automatically if you break it. When it ends you must
+   stop using the Software and delete every copy of it. Sections 3, 4, 7, 8
+   and 10 survive.
+
+10. Law and jurisdiction
+
+   This license is governed by the laws of the Argentine Republic. Any
+   dispute shall be submitted to the ordinary courts of the City of Buenos
+   Aires, unless the law of your country gives you, as a consumer, the right
+   to bring it before your own courts.
+
+Questions about this license: see https://ploidkit.com.

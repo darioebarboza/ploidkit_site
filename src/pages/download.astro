@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Install from '../components/Install.astro';
+import { releases, latestVersion, size } from '../downloads';
+
+const all = releases();
+const latest = latestVersion();
+---
+<Base title="Download" description="Download ploid for Linux, macOS and Windows.">
+  <h1>Download</h1>
+  <p class="lead">The install script picks the right file, checks it and sets up the plugin. It is the easy way:</p>
+  <Install />
+  <p class="muted note">Prefer to do it by hand? Pick your file below, check it against <code>SHA256SUMS</code>, put <code>ploid</code> on your <code>PATH</code> and run <code>ploid setup</code>. The <a href="/guide/install/#by-hand">install guide</a> shows how.</p>
+
+  {all.length === 0 ? (
+    <p class="empty">The first version is not published yet.</p>
+  ) : (
+    all.map((release) => (
+      <section class="release">
+        <h2>
+          {release.version}
+          {release.version === latest && <span class="tag">latest</span>}
+        </h2>
+        <table>
+          <thead>
+            <tr><th>System</th><th>File</th><th>Size</th></tr>
+          </thead>
+          <tbody>
+            {release.files.map((f) => (
+              <tr>
+                <td>{f.label}</td>
+                <td>
+                  <a href={`/downloads/${release.version}/${f.file}`} download>{f.file}</a>
+                  <span class="sha" title="SHA-256">{f.sha256}</span>
+                </td>
+                <td class="num">{size(f.size)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small"><a href={`/downloads/${release.version}/SHA256SUMS`}>SHA256SUMS</a> · <a href="/changelog/">What changed</a></p>
+      </section>
+    ))
+  )}
+  <p class="muted small">By downloading or installing Ploidkit you accept its <a href="/license/">license</a>.</p>
+</Base>
+
+<style>
+  .note {
+    margin-top: 1rem;
+  }
+  .empty {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    text-align: center;
+    color: var(--muted);
+  }
+  .release h2 {
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .tag {
+    font: 600 0.7rem/1 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 0.3rem 0.5rem;
+    border-radius: 99px;
+  }
+  table {
+    display: table;
+  }
+  .sha {
+    display: block;
+    font: 0.72rem/1.4 var(--mono);
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .num {
+    white-space: nowrap;
+  }
+  .small {
+    font-size: 0.9rem;
+  }
+</style>

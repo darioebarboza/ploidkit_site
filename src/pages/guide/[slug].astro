@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guidePages } from '../../guide';
+
+export async function getStaticPaths() {
+  const pages = await guidePages();
+  return pages.map((page, i) => ({
+    params: { slug: page.slug },
+    props: { page, pages, prev: pages[i - 1], next: pages[i + 1] },
+  }));
+}
+
+const { page, pages, prev, next } = Astro.props;
+const { Content } = page;
+const sections = page.headings.filter((h) => h.depth === 2);
+---
+<Base title={page.title} wide>
+  <div class="doc">
+    <aside class="side">
+      <nav aria-label="Guide">
+        <p class="label">Guide</p>
+        <ol>
+          {pages.map((p) => (
+            <li><a href={`/guide/${p.slug}/`} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.title}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+    <article class="prose">
+      <Content />
+      <nav class="pager" aria-label="Pages">
+        {prev ? <a href={`/guide/${prev.slug}/`}>← {prev.title}</a> : <span />}
+        {next ? <a href={`/guide/${next.slug}/`}>{next.title} →</a> : <span />}
+      </nav>
+    </article>
+    {sections.length > 2 && (
+      <aside class="onpage">
+        <p class="label">On this page</p>
+        <ul>
+          {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<style>
+  .doc {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 46rem) 13rem;
+    gap: 3rem;
+    justify-content: center;
+  }
+  .side,
+  .onpage {
+    font-size: 0.92rem;
+  }
+  .side nav,
+  .onpage {
+    position: sticky;
+    top: 5.5rem;
+  }
+  .label {
+    font: 600 0.75rem/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+  .side ol,
+  .onpage ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .side li,
+  .onpage li {
+    margin: 0 0 0.55rem;
+  }
+  .side a,
+  .onpage a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .side a:hover,
+  .onpage a:hover,
+  .side a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .side a[aria-current='page'] {
+    font-weight: 600;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+  }
+  .prose :global(h1) {
+    margin-top: 0;
+  }
+  @media (max-width: 1100px) {
+    .doc {
+      grid-template-columns: 12rem minmax(0, 46rem);
+    }
+    .onpage {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .side nav {
+      position: static;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+  }
+</style>
