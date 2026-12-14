@@ -15,7 +15,12 @@ RUN npm ci --no-audit --no-fund
 FROM deps AS dev
 COPY --chown=node:node . .
 EXPOSE 4321
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "4321"]
+# Compose keeps node_modules in a volume, which outlives the image: after a
+# pull that adds a dependency, npm ci brings the volume up to the lock (it
+# empties node_modules, not the volume itself). --ignore-lock: Astro's lock
+# (.astro/dev.json) lives in the mounted folder and outlives the container, so
+# a new one would take it for a running server.
+CMD ["sh", "-c", "npm ls --depth=0 >/dev/null 2>&1 || npm ci --no-audit --no-fund; exec npm run dev -- --host 0.0.0.0 --port 4321 --ignore-lock"]
 
 FROM deps AS build
 COPY --chown=node:node . .

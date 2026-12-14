@@ -1,5 +1,5 @@
+# docker compose up --build       the built site with nginx on http://localhost:8080, as it is published
 # docker compose up dev           Astro's dev server on http://localhost:4321, reloading on every change
-# docker compose up --build web   the built site with nginx on http://localhost:8080, as it is published
 services:
   dev:
     build:
@@ -10,6 +10,8 @@ services:
     volumes:
       - .:/site
       - node_modules:/site/node_modules
+    init: true
+    # Only when named: a plain "docker compose up" starts web alone.
     profiles: ["dev"]
 
   web:
@@ -18,7 +20,6 @@ services:
       target: web
     ports:
       - "8080:80"
-    profiles: ["web"]
 
 volumes:
   node_modules:

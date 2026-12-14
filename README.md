@@ -57,11 +57,11 @@ Open http://localhost:4321. `Ctrl+C` stops it.
 **As it will be published**, the built site served by nginx with the same addresses and headers as the host (`docker/nginx.conf` mirrors `public/_headers` and `public/_redirects`: change them together):
 
 ```bash
-docker compose up --build web
+docker compose up --build
 ```
 
 Open http://localhost:8080.
 
-- After changing `package.json`, rebuild and drop the old dependencies: `docker compose down -v && docker compose build dev`.
+- The dev server keeps its dependencies in a volume. When `package-lock.json` changes (a pull that adds a package), it installs them again on its next start, which takes a few seconds more that once.
 - The downloads page lists what is in `public/downloads/`, which only the release writes: locally it says no version is published yet.
 - `docker build --target build .` builds the site alone, as the host does with `npm run build`.
