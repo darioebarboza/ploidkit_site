@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].changelog;
+
+// Written by the release CI: the released sections of Ploidkit's CHANGELOG.md,
+// in English for both languages.
+const files = import.meta.glob<any>('../content/changelog.md', { eager: true });
+const changelog = Object.values(files)[0];
+const versions = changelog ? changelog.getHeadings().filter((h: { depth: number }) => h.depth === 2) : [];
+const Content = changelog?.Content;
+const translated = lang === 'en';
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <div class="prose changelog">
+    {versions.length > 0 && Content ? (
+      translated ? <Content /> : (
+        <>
+          <h1>{t.title}</h1>
+          <p class="lead">{t.inEnglish}</p>
+          <div class="original" lang="en"><Content /></div>
+        </>
+      )
+    ) : (
+      <>
+        <h1>{t.title}</h1>
+        <p class="lead">{t.empty}</p>
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  .changelog :global(h2) {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 1.35rem;
+  }
+  .original :global(h1) {
+    display: none;
+  }
+</style>

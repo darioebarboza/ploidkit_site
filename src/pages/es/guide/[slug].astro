@@ -1,0 +1,13 @@
+---
+import GuidePage from '../../../views/GuidePage.astro';
+import { guidePages } from '../../../guide';
+
+export function getStaticPaths() {
+  const pages = guidePages('es');
+  return pages.map((page, i) => ({
+    params: { slug: page.slug },
+    props: { page, pages, prev: pages[i - 1], next: pages[i + 1] },
+  }));
+}
+---
+<GuidePage lang="es" {...Astro.props} />

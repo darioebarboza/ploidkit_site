@@ -1,50 +1,83 @@
 ---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import LangSwitch from '../components/LangSwitch.astro';
 import { SITE } from '../site';
+import { LANGS, LANG_KEY, localize, ui, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
   wide?: boolean;
+  // false on the 404, which has no address of its own.
+  alternates?: boolean;
 }
-const { title, description = SITE.description, wide = false } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: a development methodology for Claude Code`;
+const { lang, title, description = ui[lang].description, wide = false, alternates = true } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} · ${SITE.name}` : t.title;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/guide/', label: 'Guide' },
-  { href: '/download/', label: 'Download' },
-  { href: '/changelog/', label: 'Changelog' },
+  { href: localize(lang, '/guide/'), label: t.nav.guide },
+  { href: localize(lang, '/download/'), label: t.nav.download },
+  { href: localize(lang, '/changelog/'), label: t.nav.changelog },
 ];
 const canonical = new URL(path, SITE.url).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ key: LANG_KEY }}>
+      // The language: the one the person chose with the switch, or else the
+      // browser's, the first time. English pages move to /es/ for a browser
+      // in Spanish; a page in Spanish stays, unless English was chosen.
+      try {
+        var p = location.pathname;
+        var inEs = p === '/es' || p.indexOf('/es/') === 0;
+        var want = localStorage.getItem(key);
+        if (!want) {
+          var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          want = /^es(-|$)/i.test(l) ? 'es' : '';
+        }
+        if (want === 'es' && !inEs) location.replace('/es' + p + location.search + location.hash);
+        else if (want === 'en' && inEs) location.replace((p.slice(3) || '/') + location.search + location.hash);
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {alternates ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(localize(l, path), SITE.url).href} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(localize('en', path), SITE.url).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta name="color-scheme" content="light dark" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_419' : 'en_US'} />
+    <meta name="color-scheme" content="dark light" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="top">
       <div class="bar">
-        <a class="brand" href="/" aria-label="Ploidkit, home">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8.5" /><circle cx="20" cy="16" r="8.5" class="second" /></svg>
-          <span>ploidkit</span>
+        <a class="brand" href={localize(lang, '/')} aria-label={t.home}>
+          <Logo class="full" />
+          <Logo symbol class="mark" />
         </a>
-        <nav aria-label="Main">
-          {nav.map((item) => (
-            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-          ))}
-        </nav>
+        <div class="right">
+          <nav class="main-nav" aria-label={t.nav.label}>
+            {nav.map((item) => (
+              <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </nav>
+          <LangSwitch lang={lang} />
+        </div>
       </div>
     </header>
     <main id="main" class:list={['page', { wide }]}>
@@ -52,11 +85,14 @@ const canonical = new URL(path, SITE.url).href;
     </main>
     <footer class="foot">
       <div class="bar">
-        <span>© {new Date().getFullYear()} {SITE.owner}. Ploidkit and ploid are trademarks of their owner.</span>
-        <nav aria-label="Legal">
-          <a href="/license/">License</a>
-          <a href="/terms/">Terms of use</a>
-          <a href={`mailto:${SITE.contact}`}>Contact</a>
+        <span class="foot-brand">
+          <Logo symbol class="mark" />
+          <span>{t.rights(new Date().getFullYear(), SITE.owner)}</span>
+        </span>
+        <nav aria-label={t.legal.label}>
+          <a href={localize(lang, '/license/')}>{t.legal.license}</a>
+          <a href={localize(lang, '/terms/')}>{t.legal.terms}</a>
+          <a href={`mailto:${SITE.contact}`}>{t.legal.contact}</a>
         </nav>
       </div>
     </footer>

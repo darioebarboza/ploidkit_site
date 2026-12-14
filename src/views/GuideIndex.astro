@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { guidePages } from '../guide';
+import { localize, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].guide;
+const pages = guidePages(lang);
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <h1>{t.title}</h1>
+  <p class="lead">{t.lead}</p>
+  <ol class="toc">
+    {pages.map((page) => (
+      <li>
+        <a href={localize(lang, `/guide/${page.slug}/`)}>{page.title}</a>
+        {t.blurbs[page.slug] && <span class="muted">{t.blurbs[page.slug]}</span>}
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .toc {
+    padding-left: 1.4rem;
+    margin-top: 2rem;
+  }
+  .toc li {
+    margin-bottom: 1rem;
+    padding-left: 0.3rem;
+  }
+  .toc a {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .toc span {
+    display: block;
+  }
+</style>

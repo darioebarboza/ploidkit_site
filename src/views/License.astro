@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { parseLicense } from '../license';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].license;
+
+// Written by the release CI from Ploidkit's LICENSE, the same text that ships
+// in every download. It is in English; the Spanish page sums it up first.
+const files = import.meta.glob<string>('../content/license.txt', { query: '?raw', import: 'default', eager: true });
+const text = Object.values(files)[0] ?? '';
+const blocks = parseLicense(text);
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <article class="license">
+    {lang !== 'en' && (
+      <div class="summary">
+        <h1>{t.title}</h1>
+        {t.intro.map((p) => <p set:html={p} />)}
+        <ul>{t.summary.map((item) => <li>{item}</li>)}</ul>
+        <p class="muted">{t.after}</p>
+      </div>
+    )}
+    <div lang="en" class:list={{ original: lang !== 'en' }}>
+      {blocks.length === 0 && <h1>{t.title}</h1>}
+      {blocks.map((b) =>
+        b.kind === 'title' ? (lang === 'en' ? <h1>{b.text}</h1> : <h2 class="doc-title">{b.text}</h2>)
+        : b.kind === 'heading' ? <h2>{b.text}</h2>
+        : b.kind === 'list' ? <ol type="a">{b.items.map((item) => <li>{item}</li>)}</ol>
+        : <p>{b.text}</p>
+      )}
+    </div>
+    <p class="muted small" set:html={t.ships} />
+  </article>
+</Base>
+
+<style>
+  .summary {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .doc-title {
+    font-size: 1.5rem !important;
+  }
+  .license h2 {
+    font-size: 1.15rem;
+    margin-top: 2rem;
+  }
+  .small {
+    font-size: 0.9rem;
+    margin-top: 2.5rem;
+  }
+</style>

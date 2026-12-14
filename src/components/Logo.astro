@@ -1,0 +1,13 @@
+---
+import { LOGO, LOGO_BODY } from '../logo';
+
+// The Kit logo, coloured by global.css (.logo) for light and dark. symbol
+// shows the box alone; otherwise the name follows it.
+interface Props {
+  symbol?: boolean;
+  class?: string;
+}
+const { symbol = false, class: className } = Astro.props;
+const width = symbol ? LOGO.symbolWidth : LOGO.width;
+---
+<svg class:list={['logo', className]} viewBox={`0 0 ${width} ${LOGO.height}`} aria-hidden="true" set:html={LOGO_BODY} />

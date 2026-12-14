@@ -1,12 +1,18 @@
 ---
 import { INSTALL } from '../site';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const t = ui[Astro.props.lang].install;
 const tabs = [
   { id: 'unix', label: 'macOS · Linux', command: INSTALL.unix },
   { id: 'windows', label: 'Windows', command: INSTALL.windows },
 ];
 ---
-<div class="install" data-install>
-  <div class="tabs" role="tablist" aria-label="System">
+<div class="install" data-install data-copy-text={t.copy} data-copied={t.copied} data-copy-failed={t.copyFailed}>
+  <div class="tabs" role="tablist" aria-label={t.system}>
     {tabs.map((tab, i) => (
       <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
         {tab.label}
@@ -16,7 +22,7 @@ const tabs = [
   {tabs.map((tab, i) => (
     <div class="panel" role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} hidden={i !== 0}>
       <code>{tab.command}</code>
-      <button type="button" class="copy" data-copy={tab.command} aria-label="Copy the command">Copy</button>
+      <button type="button" class="copy" data-copy={tab.command} aria-label={t.copyLabel}>{t.copy}</button>
     </div>
   ))}
 </div>
@@ -47,11 +53,11 @@ const tabs = [
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(button.dataset.copy!);
-          button.textContent = 'Copied';
+          button.textContent = box.dataset.copied!;
         } catch {
-          button.textContent = 'Select and copy';
+          button.textContent = box.dataset.copyFailed!;
         }
-        setTimeout(() => (button.textContent = 'Copy'), 1800);
+        setTimeout(() => (button.textContent = box.dataset.copyText!), 1800);
       });
     }
   }
@@ -81,7 +87,7 @@ const tabs = [
   }
   .tabs button[aria-selected='true'] {
     color: var(--ink);
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--accent-fill);
   }
   .panel {
     display: flex;
@@ -107,11 +113,11 @@ const tabs = [
     user-select: none;
   }
   .copy {
-    font: 600 0.85rem/1 var(--sans);
-    border: 1px solid var(--line);
-    background: var(--bg);
+    font: 500 0.85rem/1 var(--sans);
+    border: 1px solid var(--control);
+    background: transparent;
     color: var(--ink);
-    border-radius: 6px;
+    border-radius: 3px;
     padding: 0.45rem 0.7rem;
     cursor: pointer;
     flex: none;

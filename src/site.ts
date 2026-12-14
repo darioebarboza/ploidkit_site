@@ -5,8 +5,6 @@ export const SITE = {
   url: 'https://ploidkit.com',
   owner: 'Dario Barboza',
   contact: 'contact@ploidkit.com',
-  description:
-    'Ploidkit is an AI-assisted development methodology for Claude Code: one person in control, agents doing the research, design, code, tests and documentation.',
 };
 
 // The order of the guide's pages; a page not listed comes after them.

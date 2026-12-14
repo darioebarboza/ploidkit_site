@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import TermsEn from './TermsEn.astro';
+import TermsEs from './TermsEs.astro';
+import { ui, type Lang } from '../i18n';
+
+// DRAFT, to be reviewed by a lawyer before launch, in both languages. Change
+// both together and update UPDATED with every change.
+const UPDATED = '2026-12-14';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].terms;
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <article class="terms">
+    <h1>{t.title}</h1>
+    <p class="muted">{t.updated}: {UPDATED}</p>
+    {lang === 'es' ? <TermsEs /> : <TermsEn />}
+  </article>
+</Base>
+
+<style>
+  .terms :global(h2) {
+    font-size: 1.15rem;
+    margin-top: 2rem;
+  }
+</style>

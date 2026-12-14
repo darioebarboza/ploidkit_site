@@ -1,0 +1,81 @@
+---
+import { SITE } from '../site';
+// The terms of use in English. DRAFT: see Terms.astro.
+---
+<p>
+  These terms govern your use of ploidkit.com (“the site”), operated by {SITE.owner} (“we”). By using the site you
+  accept them. If you do not accept them, do not use the site.
+</p>
+
+<h2>1. What the site offers</h2>
+<p>
+  The site describes Ploidkit, offers its downloads and install scripts, and publishes its usage guide, its
+  changelog and its license. Ploidkit itself — the <code>ploid</code> program, the plugin it carries and its
+  documentation — is governed by its <a href="/license/">license</a>, which you accept when you install or use it.
+  Where these terms and the license differ about the software, the license prevails.
+</p>
+
+<h2>2. Acceptable use</h2>
+<p>You may use the site to learn about Ploidkit and to download it for your own use. You may not:</p>
+<ol type="a">
+  <li>mirror, republish or redistribute the downloads, the install scripts or the guide, or offer them from another place;</li>
+  <li>use automated means to download the site's content in bulk, except the install scripts doing their job;</li>
+  <li>try to break, overload or gain unauthorized access to the site or the systems that serve it;</li>
+  <li>use the site in a way that breaks the law or the rights of others.</li>
+</ol>
+
+<h2>3. Intellectual property</h2>
+<p>
+  The site's text, design and downloads belong to {SITE.owner}, and all rights not expressly granted are reserved.
+  “Ploidkit” and “ploid” are trademarks of their owner; using the site grants no right to use them, except to say
+  truthfully that a project was made with Ploidkit.
+</p>
+
+<h2 id="privacy">4. Privacy</h2>
+<p>
+  The site collects no personal data. It sets no cookies, runs no analytics or advertising, has no forms and loads
+  nothing from other sites. It remembers in your browser the language you choose, and that never leaves it. Our
+  hosting provider processes technical data of each request, such as your IP address,
+  the page requested and your browser's user agent, to serve the site and protect it from abuse, and may keep it in
+  its logs for a limited time under its own privacy terms.
+</p>
+<p>
+  The install scripts only download files from this site. The <code>ploid</code> program sends no usage data:
+  it contacts other services only when a command you run needs them, such as GitHub for <code>ploid ci</code>.
+</p>
+<p>If you write to us, we use your address and message only to answer you.</p>
+
+<h2>5. Availability</h2>
+<p>
+  We may change, suspend or stop the site, or any download, at any time and without notice. We keep the last few
+  versions of Ploidkit available, not every version.
+</p>
+
+<h2>6. No warranty</h2>
+<p>
+  The site and its content are provided “as is”, without warranty of any kind, express or implied. We do not
+  warrant that the site is free of errors or always available.
+</p>
+
+<h2>7. Limitation of liability</h2>
+<p>
+  To the extent the law allows, we are not liable for any damages arising from the use of, or the inability to use,
+  the site or its content. Nothing in these terms limits rights that the law of your country gives you as a consumer
+  and that cannot be waived.
+</p>
+
+<h2>8. Changes to these terms</h2>
+<p>
+  We may update these terms. The date at the top says when they last changed; using the site after a change means
+  you accept the new terms.
+</p>
+
+<h2>9. Law and jurisdiction</h2>
+<p>
+  These terms are governed by the laws of the Argentine Republic. Any dispute shall be submitted to the ordinary
+  courts of the City of Buenos Aires, unless the law of your country gives you, as a consumer, the right to bring it
+  before your own courts.
+</p>
+
+<h2 id="contact">10. Contact</h2>
+<p>Questions about these terms or the license: <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</p>

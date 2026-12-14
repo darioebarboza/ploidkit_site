@@ -1,0 +1,82 @@
+---
+import { SITE } from '../site';
+// The terms of use in Spanish, the same as TermsEn. DRAFT: see Terms.astro.
+---
+<p>
+  Estos términos rigen el uso de ploidkit.com (“el sitio”), operado por {SITE.owner} (“nosotros”). Al usar el sitio
+  los aceptas. Si no los aceptas, no uses el sitio.
+</p>
+
+<h2>1. Qué ofrece el sitio</h2>
+<p>
+  El sitio describe Ploidkit, ofrece sus descargas y sus scripts de instalación, y publica su guía de uso, su registro
+  de cambios y su licencia. Ploidkit en sí —el programa <code>ploid</code>, el plugin que trae y su documentación— se
+  rige por su <a href="/es/license/">licencia</a>, que aceptas al instalarlo o usarlo. Donde estos términos y la
+  licencia difieran sobre el software, prevalece la licencia.
+</p>
+
+<h2>2. Uso aceptable</h2>
+<p>Puedes usar el sitio para conocer Ploidkit y descargarlo para tu propio uso. No puedes:</p>
+<ol type="a">
+  <li>replicar, volver a publicar o redistribuir las descargas, los scripts de instalación o la guía, ni ofrecerlos desde otro lugar;</li>
+  <li>usar medios automáticos para descargar en masa el contenido del sitio, salvo los scripts de instalación cuando hacen su trabajo;</li>
+  <li>intentar romper, sobrecargar u obtener acceso no autorizado al sitio o a los sistemas que lo sirven;</li>
+  <li>usar el sitio de un modo que infrinja la ley o los derechos de otros.</li>
+</ol>
+
+<h2>3. Propiedad intelectual</h2>
+<p>
+  Los textos, el diseño y las descargas del sitio pertenecen a {SITE.owner}, y se reservan todos los derechos que no se
+  otorgan expresamente. “Ploidkit” y “ploid” son marcas de su titular; usar el sitio no da ningún derecho a usarlas,
+  salvo para decir con verdad que un proyecto se hizo con Ploidkit.
+</p>
+
+<h2 id="privacy">4. Privacidad</h2>
+<p>
+  El sitio no recoge datos personales. No usa cookies, analítica ni publicidad, no tiene formularios y no carga nada de
+  otros sitios. Recuerda en tu navegador el idioma que eliges, y ese dato no sale de él. Nuestro proveedor de hosting
+  trata datos técnicos de cada solicitud, como tu dirección IP, la página pedida y el agente de usuario de tu
+  navegador, para servir el sitio y protegerlo de abusos, y puede guardarlos en sus registros por un tiempo limitado,
+  según sus propios términos de privacidad.
+</p>
+<p>
+  Los scripts de instalación solo descargan archivos de este sitio. El programa <code>ploid</code> no envía datos de
+  uso: se conecta con otros servicios solo cuando un comando que ejecutas los necesita, como GitHub para
+  <code>ploid ci</code>.
+</p>
+<p>Si nos escribes, usamos tu dirección y tu mensaje solo para responderte.</p>
+
+<h2>5. Disponibilidad</h2>
+<p>
+  Podemos cambiar, suspender o dar de baja el sitio, o cualquier descarga, en cualquier momento y sin aviso.
+  Mantenemos disponibles las últimas versiones de Ploidkit, no todas.
+</p>
+
+<h2>6. Sin garantía</h2>
+<p>
+  El sitio y su contenido se ofrecen “tal cual”, sin garantía de ningún tipo, expresa o implícita. No garantizamos que
+  el sitio esté libre de errores ni que esté siempre disponible.
+</p>
+
+<h2>7. Limitación de responsabilidad</h2>
+<p>
+  En la medida en que la ley lo permita, no somos responsables de ningún daño que surja del uso del sitio o de su
+  contenido, o de la imposibilidad de usarlos. Nada en estos términos limita los derechos que la ley de tu país te da
+  como consumidor y a los que no se puede renunciar.
+</p>
+
+<h2>8. Cambios a estos términos</h2>
+<p>
+  Podemos actualizar estos términos. La fecha de arriba indica cuándo cambiaron por última vez; seguir usando el sitio
+  después de un cambio significa que aceptas los nuevos términos.
+</p>
+
+<h2>9. Ley y jurisdicción</h2>
+<p>
+  Estos términos se rigen por las leyes de la República Argentina. Cualquier controversia se someterá a los tribunales
+  ordinarios de la Ciudad de Buenos Aires, salvo que la ley de tu país te dé, como consumidor, el derecho de llevarla
+  ante tus propios tribunales.
+</p>
+
+<h2 id="contact">10. Contacto</h2>
+<p>Preguntas sobre estos términos o la licencia: <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</p>

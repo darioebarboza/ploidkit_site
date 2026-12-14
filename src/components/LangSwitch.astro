@@ -1,0 +1,46 @@
+---
+import { LANGS, LANG_KEY, localize, ui, type Lang } from '../i18n';
+
+// EN | ES. The choice is remembered: the head script in Base.astro follows
+// it on every later visit, over the browser's language.
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// The 404 has no address of its own: without JavaScript its links go home.
+const path = /^(\/es)?\/404\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
+---
+<nav class="langs" aria-label={ui[lang].language} data-lang-key={LANG_KEY}>
+  {LANGS.map((l) => (
+    <a
+      href={localize(l, path)}
+      hreflang={l}
+      lang={l}
+      data-lang={l}
+      aria-current={l === lang ? 'true' : undefined}
+      title={l === 'en' ? 'English' : 'Español'}
+    >
+      {l.toUpperCase()}
+    </a>
+  ))}
+</nav>
+
+<script>
+  import { localize, type Lang } from '../i18n';
+
+  for (const nav of document.querySelectorAll<HTMLElement>('.langs')) {
+    for (const link of nav.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
+      link.addEventListener('click', (e) => {
+        const lang = link.dataset.lang as Lang;
+        try {
+          localStorage.setItem(nav.dataset.langKey!, lang);
+        } catch {}
+        // From the address in the bar, so a page served for another path
+        // (the 404) switches to the same path in the other language. The
+        // anchor stays behind: headings have other names in each language.
+        e.preventDefault();
+        location.href = localize(lang, location.pathname) + location.search;
+      });
+    }
+  }
+</script>

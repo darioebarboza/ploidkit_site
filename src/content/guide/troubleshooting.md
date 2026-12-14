@@ -84,7 +84,7 @@ ploid status
 
 - `installed  no — run ploid init`, or `settings … not enabled — run ploid update`: run that command here.
 - `plugin     missing or from another version — run ploid setup`: run `ploid setup`, then `/reload-plugins` in Claude Code.
-- `PATH       ploid not found`: add `$(go env GOPATH)/bin` to your `PATH` in your shell's profile, open a new terminal, and start Claude Code from it.
+- `PATH       ploid not found`: add the folder `ploid` is in (`~/.local/bin` if the install script put it there) to your `PATH` in your shell's profile, open a new terminal, and start Claude Code from it.
 
 ## `/ploid:feature-dev` says workflows are off
 

@@ -36,7 +36,8 @@ export function latestVersion(): string | undefined {
   }
 }
 
-export function releases(): Release[] {
+// The releases, newest first; plugin names the plugin-only zip.
+export function releases(plugin = 'Plugin only (zip)'): Release[] {
   if (!fs.existsSync(root)) return [];
   const versions = fs
     .readdirSync(root)
@@ -65,7 +66,7 @@ export function releases(): Release[] {
           const label = `${systems[os] ?? os} · ${(processors[os] ?? processors.default)[arch] ?? arch}`;
           return { file, sha256, size, os, arch, label };
         }
-        return { file, sha256, size, os: 'plugin', arch: '', label: 'Plugin only (zip)' };
+        return { file, sha256, size, os: 'plugin', arch: '', label: plugin };
       });
     const order = ['darwin', 'linux', 'windows', 'plugin'];
     files.sort((a, b) => order.indexOf(a.os) - order.indexOf(b.os) || b.arch.localeCompare(a.arch));

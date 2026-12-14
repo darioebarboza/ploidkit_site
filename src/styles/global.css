@@ -1,32 +1,76 @@
+/* Sysploid's identity (its docs/ux tokens), for Ploidkit: the dark scheme is
+   Sysploid's own; the light one uses the tones of its logo on light grounds.
+   The page follows the system's choice. */
 :root {
   --bg: #fbfaf7;
   --surface: #ffffff;
-  --sunk: #f2f0ea;
-  --ink: #15171c;
-  --muted: #5b606b;
-  --line: #e3e0d8;
-  --accent: #0d7a5f;
-  --accent-ink: #ffffff;
-  --accent-soft: #e3f2ec;
-  --code-bg: #f4f2ec;
+  --sunk: #f2f4f7;
+  --raised: #e6ebf1;
+  --card: linear-gradient(180deg, #ffffff, #f7f9fb);
+  --ink: #0a0d12;
+  --muted: #4f5a6b;
+  --dim: #6b7686;
+  --line: #e1e6ed;
+  --line-strong: #c9d2de;
+  --control: #aeb8c6;
+  --accent: #007747;
+  --accent-fill: #00a665;
+  --accent-hover: #35c98b;
+  --accent-ink: #0a0d12;
+  --accent-soft: #dff5ea;
+  --link: #2a62c9;
+  --code-bg: #f2f4f7;
+  --headline: linear-gradient(180deg, #0a0d12 0%, #1c2e4d 70%, #33507f 100%);
   --radius: 10px;
-  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --measure: 46rem;
+
+  /* the logo (src/logo.ts) */
+  --lg-fl: #d9e1ec;
+  --lg-wa: #aebbcd;
+  --lg-wb: #c3cedd;
+  --lg-ct: #35c98b;
+  --lg-cl: #00a665;
+  --lg-cr: #007747;
+  --lg-rim: #33507f;
+  --lg-sl: #1c2e4d;
+  --lg-sr: #0a0d12;
+  --lg-nm: #0a0d12;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111317;
-    --surface: #171a1f;
-    --sunk: #1c2026;
-    --ink: #e8e9ec;
-    --muted: #9aa0ab;
-    --line: #2a2f37;
-    --accent: #3fbf96;
-    --accent-ink: #08110e;
-    --accent-soft: #15302a;
-    --code-bg: #181b21;
+    --bg: #07090e;
+    --surface: #0e131c;
+    --sunk: #0b0f17;
+    --raised: #1a2130;
+    --card: linear-gradient(180deg, rgba(19, 26, 38, 0.92), rgba(11, 15, 23, 0.92));
+    --ink: #eef2f7;
+    --muted: #a3adba;
+    --dim: #8d97a6;
+    --line: #1d2533;
+    --line-strong: #2b3647;
+    --control: #5a6474;
+    --accent: #35e39b;
+    --accent-fill: #35e39b;
+    --accent-hover: #5bebb0;
+    --accent-ink: #0a0d12;
+    --accent-soft: rgba(53, 227, 155, 0.12);
+    --link: #7fb0f5;
+    --code-bg: #0b0f17;
+    --headline: linear-gradient(180deg, #f4f7fb 0%, #eaf0f8 45%, #a9c4e8 100%);
+
+    --lg-fl: #1a2130;
+    --lg-wa: #3a4352;
+    --lg-wb: #2b3647;
+    --lg-ct: #8ff5cb;
+    --lg-cl: #35e39b;
+    --lg-cr: #17a870;
+    --lg-rim: #eef2f7;
+    --lg-sl: #c9daf0;
+    --lg-sr: #8fb2e2;
+    --lg-nm: #eef2f7;
   }
 }
 
@@ -45,13 +89,18 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.6 var(--sans);
+  font-feature-settings: 'cv11', 'ss01';
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+::selection {
+  background: rgba(53, 227, 155, 0.3);
+}
+
 a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 0.18em;
 }
 
@@ -62,7 +111,7 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .skip {
@@ -78,10 +127,22 @@ a:hover {
   z-index: 10;
 }
 
+/* The logo: each piece takes its tone from the scheme. */
+.logo .fl { fill: var(--lg-fl); }
+.logo .wa { fill: var(--lg-wa); }
+.logo .wb { fill: var(--lg-wb); }
+.logo .ct { fill: var(--lg-ct); }
+.logo .cl { fill: var(--lg-cl); }
+.logo .cr { fill: var(--lg-cr); }
+.logo .rim { fill: var(--lg-rim); }
+.logo .sl { fill: var(--lg-sl); }
+.logo .sr { fill: var(--lg-sr); }
+.logo .nm { fill: var(--lg-nm); }
+
 .bar {
-  max-width: 72rem;
+  max-width: 75rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -91,75 +152,85 @@ a:hover {
 
 .top {
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 5;
 }
 
 .top .bar {
-  height: 3.75rem;
+  height: 4rem;
   flex-wrap: nowrap;
-}
-
-@media (max-width: 480px) {
-  .bar {
-    padding: 0 1rem;
-  }
-  .top nav {
-    gap: 0.75rem;
-    font-size: 0.9rem;
-  }
-  .brand {
-    font-size: 1rem;
-  }
-  .brand svg {
-    width: 1.35rem;
-    height: 1.35rem;
-  }
-  .page {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--ink);
   text-decoration: none;
-  font: 600 1.15rem/1 var(--mono);
-  letter-spacing: -0.02em;
+  flex: none;
 }
 
-.brand svg {
-  width: 1.6rem;
-  height: 1.6rem;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
+.brand .logo {
+  display: block;
+  height: 1.7rem;
+  width: auto;
 }
 
-.brand svg .second {
-  opacity: 0.55;
+.brand .mark {
+  display: none;
 }
 
-.top nav,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.main-nav,
 .foot nav {
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-.top nav a {
+.main-nav a {
   color: var(--muted);
   text-decoration: none;
+  font-size: 0.94rem;
   font-weight: 500;
 }
 
-.top nav a:hover,
-.top nav a[aria-current='page'] {
+.main-nav a:hover,
+.main-nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+/* EN | ES */
+.langs {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.langs a {
+  font: 500 0.72rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  text-decoration: none;
+  height: 1.75rem;
+  padding: 0 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.langs a:hover {
+  color: var(--ink);
+}
+
+.langs a[aria-current='true'] {
+  background: var(--raised);
   color: var(--ink);
 }
 
@@ -168,48 +239,109 @@ a:hover {
   width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
+  padding: 3.5rem 2rem 6rem;
 }
 
 .page.wide {
-  max-width: 72rem;
+  max-width: 75rem;
 }
 
 .foot {
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--dim);
+  font-size: 0.875rem;
 }
 
 .foot .bar {
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.foot-brand .logo {
+  height: 1.35rem;
+  width: auto;
+  flex: none;
 }
 
 .foot a {
   color: var(--muted);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .bar,
+  .page {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .right {
+    gap: 1rem;
+  }
+  .main-nav {
+    gap: 1rem;
+  }
+  .main-nav a {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand .full {
+    display: none;
+  }
+  .brand .mark {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  .bar,
+  .page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .right,
+  .main-nav {
+    gap: 0.75rem;
+  }
+  .langs a {
+    padding: 0 0.4rem;
+  }
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.4rem;
+  font-size: 2.5rem;
+  letter-spacing: -0.035em;
   margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: 1.5rem;
-  margin: 2.5rem 0 0.75rem;
+  font-size: 1.55rem;
+  margin: 2.75rem 0 0.75rem;
 }
 
 h3 {
   font-size: 1.15rem;
+  letter-spacing: -0.015em;
   margin: 2rem 0 0.5rem;
 }
 
@@ -224,15 +356,15 @@ li + li {
 }
 
 code {
-  font: 0.88em/1.5 var(--mono);
+  font: 0.86em/1.5 var(--mono);
   background: var(--code-bg);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 0.08em 0.35em;
 }
 
 pre {
-  font: 0.88rem/1.55 var(--mono);
+  font: 0.86rem/1.6 var(--mono);
   background: var(--code-bg) !important;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -270,12 +402,15 @@ th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 0.55rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   border-bottom: 1px solid var(--line);
 }
 
 th {
-  font-weight: 600;
+  font: 500 0.72rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
   background: var(--sunk);
 }
 
@@ -293,7 +428,8 @@ hr {
 }
 
 .lead {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -301,23 +437,52 @@ hr {
   color: var(--muted);
 }
 
+/* Small capitals in mono, as Sysploid's eyebrows and labels. */
+.eyebrow,
+.label {
+  font: 500 0.75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.label {
+  color: var(--dim);
+  letter-spacing: 0.12em;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  font-weight: 600;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 3px;
+  font-size: 0.94rem;
+  font-weight: 500;
   text-decoration: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   color: var(--ink);
-  background: var(--surface);
+  background: transparent;
+}
+
+.button:hover {
+  border-color: var(--dim);
+  text-decoration: none;
 }
 
 .button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: var(--accent-ink);
+}
+
+.button.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .prose h1 a,
@@ -327,9 +492,12 @@ hr {
   text-decoration: none;
 }
 
-@media (max-width: 400px) {
-  .brand span {
-    position: absolute;
-    left: -999px;
-  }
+/* A page or text shown in English inside the Spanish site. */
+.fallback {
+  font-size: 0.92rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.6rem 0.9rem;
 }

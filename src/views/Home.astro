@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import Install from '../components/Install.astro';
+import { localize, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].landing;
+const to = (path: string) => localize(lang, path);
+---
+<Base lang={lang} wide>
+  <section class="hero">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <div class="install-wrap">
+      <Install lang={lang} />
+      <p class="muted small" set:html={t.needs} />
+    </div>
+    <p class="actions">
+      <a class="button primary" href={to('/guide/install/')}>{t.start}</a>
+      <a class="button" href={to('/guide/')}>{t.read}</a>
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>{t.flowTitle}</h2>
+    <p class="muted intro" set:html={t.flowIntro} />
+    <ol class="flow">
+      {t.flow.map((step, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{step.stage}</h3>
+          <p>{step.text}</p>
+          <p class="skills">{step.skills.map((s) => <code>{s}</code>)}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>{t.traitsTitle}</h2>
+    <div class="traits">
+      {t.traits.map((trait) => (
+        <div class="trait">
+          <h3>{trait.title}</h3>
+          <p set:html={trait.text} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      <h2>{t.binaryTitle}</h2>
+      {t.binary.map((text) => <p set:html={text} />)}
+      <p><a href={to('/guide/new-project/')}>{t.newProject}</a><br /><a href={to('/guide/existing-project/')}>{t.existingProject}</a></p>
+    </div>
+    <pre class="terminal" aria-label={t.session}><code><span class="p">$</span> ploid init
+<span class="p">$</span> claude
+<span class="c">&gt;</span> /ploid:product-define
+<span class="c">&gt;</span> /ploid:arch-define
+<span class="c">&gt;</span> /ploid:roadmap-plan
+<span class="c">&gt;</span> /ploid:feature-plan F-01
+<span class="c">&gt;</span> /ploid:feature-dev F-01
+<span class="c">&gt;</span> /ploid:feature-test F-01</code></pre>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    max-width: 52rem;
+    margin: 2rem auto 0;
+    text-align: center;
+  }
+  .eyebrow {
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    background: var(--headline);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+  .hero .lead {
+    max-width: 42rem;
+    margin: 1.25rem auto 0;
+  }
+  .install-wrap {
+    max-width: 38rem;
+    margin: 2.25rem auto 0;
+  }
+  .small {
+    font-size: 0.88rem;
+    margin-top: 0.75rem;
+  }
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+  .section {
+    margin-top: 7rem;
+  }
+  .section > h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+    letter-spacing: -0.04em;
+    margin-bottom: 0.6rem;
+  }
+  .intro {
+    max-width: 44rem;
+  }
+  .flow {
+    list-style: none;
+    padding: 0;
+    margin: 2.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .flow li {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.4rem 1.4rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s;
+  }
+  .flow li:hover {
+    border-color: var(--line-strong);
+  }
+  .flow .num {
+    font: 500 0.75rem/1 var(--mono);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .flow h3 {
+    margin: 0.7rem 0 0.45rem;
+    font-size: 1.2rem;
+  }
+  .flow p {
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+  .flow .skills {
+    margin-top: auto;
+    margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .flow .skills code {
+    font-size: 0.74rem;
+  }
+  .traits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 2.25rem 2.75rem;
+    margin-top: 2.25rem;
+  }
+  .trait h3 {
+    margin: 0 0 0.4rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--accent);
+    width: fit-content;
+  }
+  .trait p {
+    color: var(--muted);
+    margin: 0;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .split h2 {
+    margin-top: 0;
+  }
+  /* Sysploid's deploy log: dark in both schemes. */
+  .terminal {
+    background: #0b0f17 !important;
+    color: #eef2f7;
+    border-color: #2a3240;
+    padding: 1.5rem 1.6rem;
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+  .terminal .p {
+    color: #677284;
+  }
+  .terminal .c {
+    color: #35e39b;
+  }
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .section {
+      margin-top: 4.5rem;
+    }
+  }
+</style>

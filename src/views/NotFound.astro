@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { localize, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const to = (path: string) => localize(lang, path);
+---
+<Base lang={lang} title={t.notFound.title} alternates={false}>
+  <h1>{t.notFound.title}</h1>
+  <p class="lead">{t.notFound.text}</p>
+  <p><a href={to('/')}>{t.notFound.home}</a> · <a href={to('/guide/')}>{t.nav.guide}</a> · <a href={to('/download/')}>{t.nav.download}</a></p>
+</Base>
